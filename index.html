@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 DEBUGNATOR - O Caçador de Bugs</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Tela de Login -->
+        <div id="login-screen" class="screen active">
+            <div class="header">
+                <h1>🚀 DEBUGNATOR</h1>
+                <h2>Sistema de Usuários 👤</h2>
+            </div>
+            
+            <div class="login-form">
+                <h3>🔐 Login</h3>
+                <input type="text" id="login-username" placeholder="Nome de usuário">
+                <input type="password" id="login-password" placeholder="Senha">
+                <button id="login-btn">🚪 Entrar</button>
+                
+                <div class="divider">ou</div>
+                
+                <h3>📝 Criar Conta</h3>
+                <input type="text" id="register-username" placeholder="Novo nome de usuário">
+                <input type="password" id="register-password" placeholder="Nova senha">
+                <button id="register-btn">✨ Criar Conta</button>
+                
+                <button id="guest-btn" class="guest-mode">🎮 Jogar como Convidado</button>
+            </div>
+        </div>
+
+        <!-- Tela de Início -->
+        <div id="start-screen" class="screen">
+            <div class="user-info" id="user-info">
+                <span id="user-display">Convidado</span>
+                <span id="coins-display">💰 0</span>
+                <button id="shop-btn">🛒 Loja</button>
+                <button id="logout-btn">🚪 Sair</button>
+            </div>
+            
+            <div class="header">
+                <h1>🚀 DEBUGNATOR</h1>
+                <h2>O Caçador de Bugs 🐛</h2>
+            </div>
+            
+            <div class="story">
+                <h3>📖 História</h3>
+                <p>Você é um <strong>programador experiente</strong> que descobriu uma forma revolucionária de debugar código: <strong>ENTRAR DENTRO DO PRÓPRIO PROGRAMA!</strong></p>
+                <p>Como um <strong>DEV MANEIRO</strong> 🧑‍💻, você se materializou dentro do sistema para enfrentar os temidos <strong>GLITCHES</strong> 🐛 - bugs que ganharam vida!</p>
+            </div>
+
+            <div class="mission">
+                <h3>⚔️ Sua Missão</h3>
+                <ul>
+                    <li>Elimine os glitches corrigindo códigos bugados</li>
+                    <li>Você tem apenas <strong>60 segundos</strong> antes do sistema crashar</li>
+                    <li>Use suas habilidades de debugging para salvar o programa!</li>
+                </ul>
+            </div>
+
+            <div class="language-selection">
+                <h3>🔧 Escolha sua Especialidade</h3>
+                <div class="language-buttons">
+                    <button class="lang-btn" data-lang="c">
+                        <span class="lang-icon">⚙️</span>
+                        <span class="lang-name">C</span>
+                        <span class="lang-desc">Sistema Core</span>
+                    </button>
+                    <button class="lang-btn" data-lang="python">
+                        <span class="lang-icon">🐍</span>
+                        <span class="lang-name">Python</span>
+                        <span class="lang-desc">Scripts Dinâmicos</span>
+                    </button>
+                    <button class="lang-btn" data-lang="html">
+                        <span class="lang-icon">🌐</span>
+                        <span class="lang-name">HTML</span>
+                        <span class="lang-desc">Interface Web</span>
+                    </button>
+                    <button class="lang-btn" data-lang="mixed">
+                        <span class="lang-icon">🎯</span>
+                        <span class="lang-name">Misto</span>
+                        <span class="lang-desc">Desafio Total</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="player-setup">
+                <input type="text" id="player-name" placeholder="Digite seu nome de debugger..." maxlength="15">
+                <button id="start-game" disabled>🚀 Entrar no Sistema</button>
+            </div>
+        </div>
+
+        <!-- Tela do Jogo -->
+        <div id="game-screen" class="screen">
+            <div class="game-header">
+                <div class="game-info">
+                    <span id="score">Score: 0</span>
+                    <span id="timer">⏰ 60.0s</span>
+                    <span id="hints">💡 Dicas: 3</span>
+                    <span id="language-mode">🔧 Modo: -</span>
+                </div>
+            </div>
+
+            <div class="game-field">
+                <div class="field-line">
+                    <div class="dev-position">🧑‍💻</div>
+                    <div class="field-track" id="track"></div>
+                </div>
+                <div class="position-numbers">0123456789012345678901</div>
+            </div>
+
+            <div class="glitch-info" id="glitch-info">
+                <div class="no-glitches">Sistema estável... por enquanto 🔍</div>
+            </div>
+
+            <div class="game-controls">
+                <div class="input-section">
+                    <input type="text" id="code-input" placeholder="Digite o código corrigido..." disabled>
+                    <button id="submit-code" disabled>🔧 Debug</button>
+                </div>
+                <div class="action-buttons">
+                    <button id="hint-btn">💡 Dica</button>
+                    <button id="skip-btn">⏭️ Skip (-5s)</button>
+                    <button id="quit-btn">🚪 Sair</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tela da Loja -->
+        <div id="shop-screen" class="screen">
+            <div class="shop-header">
+                <h2>🛒 Loja de Skins</h2>
+                <div class="coins-info">
+                    <span id="shop-coins">💰 0 moedas</span>
+                    <button id="back-to-menu-shop">🏠 Voltar</button>
+                </div>
+            </div>
+            
+            <div class="shop-content">
+                <div class="skin-category">
+                    <h3>👨‍💻 Skins do Dev</h3>
+                    <div class="skins-grid" id="dev-skins">
+                        <!-- Skins serão carregadas dinamicamente -->
+                    </div>
+                </div>
+                
+                <div class="skin-category">
+                    <h3>🐛 Skins dos Glitches</h3>
+                    <div class="skins-grid" id="glitch-skins">
+                        <!-- Skins serão carregadas dinamicamente -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tela de Game Over -->
+        <div id="gameover-screen" class="screen">
+            <div class="gameover-content">
+                <h2 id="gameover-title">🎯 Sessão Finalizada!</h2>
+                <div class="final-stats">
+                    <div class="stat">
+                        <span class="stat-label">🧑‍💻 Debugger:</span>
+                        <span id="final-player">-</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">🐛 Bugs Eliminados:</span>
+                        <span id="final-bugs">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">🏆 Score Final:</span>
+                        <span id="final-score">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">💡 Dicas Usadas:</span>
+                        <span id="final-hints">0/3</span>
+                    </div>
+                </div>
+                
+                <div class="leaderboard">
+                    <h3>🏆 Hall da Fama</h3>
+                    <div id="leaderboard-list">
+                        <div class="no-scores">Nenhum score registrado ainda!</div>
+                    </div>
+                </div>
+
+                <div class="restart-section">
+                    <button id="play-again">🔄 Jogar Novamente</button>
+                    <button id="back-to-menu">🏠 Menu Principal</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
